@@ -1,0 +1,194 @@
+{
+  "hospitals": [
+    {
+      "id": "hosp-1",
+      "name": "Metro Emergency Medical Center",
+      "city": "mumbai",
+      "lat": 19.0825,
+      "lng": 72.8800,
+      "address": "Bandra-Kurla Complex, Mumbai",
+      "phone": "+91 22 5551 9000",
+      "stock": { "O-": 2, "O+": 18, "A-": 4, "A+": 22, "B-": 1, "B+": 15, "AB-": 3, "AB+": 9 }
+    },
+    {
+      "id": "hosp-2",
+      "name": "St. Jude Blood Bank & Research Institute",
+      "city": "mumbai",
+      "lat": 19.0550,
+      "lng": 72.8320,
+      "address": "Hill Road, Bandra West, Mumbai",
+      "phone": "+91 22 5552 4100",
+      "stock": { "O-": 8, "O+": 25, "A-": 6, "A+": 30, "B-": 5, "B+": 28, "AB-": 4, "AB+": 12 }
+    },
+    {
+      "id": "hosp-3",
+      "name": "Apex Trauma & Critical Care Center",
+      "city": "mumbai",
+      "lat": 19.1100,
+      "lng": 72.9050,
+      "address": "Powai Central, Mumbai",
+      "phone": "+91 22 5558 7722",
+      "stock": { "O-": 1, "O+": 9, "A-": 2, "A+": 14, "B-": 0, "B+": 8, "AB-": 1, "AB+": 4 }
+    },
+    {
+      "id": "hosp-4",
+      "name": "Delhi AIIMS Emergency Wing",
+      "city": "delhi",
+      "lat": 28.5672,
+      "lng": 77.2100,
+      "address": "Ansari Nagar, New Delhi",
+      "phone": "+91 11 2658 8500",
+      "stock": { "O-": 3, "O+": 40, "A-": 5, "A+": 35, "B-": 2, "B+": 45, "AB-": 2, "AB+": 18 }
+    },
+    {
+      "id": "hosp-5",
+      "name": "Bengaluru Manipal Hospital Blood Bank",
+      "city": "bangalore",
+      "lat": 12.9592,
+      "lng": 77.6444,
+      "address": "HAL Old Airport Rd, Bengaluru",
+      "phone": "+91 80 2502 4444",
+      "stock": { "O-": 4, "O+": 28, "A-": 3, "A+": 19, "B-": 2, "B+": 22, "AB-": 1, "AB+": 10 }
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-101",
+      "patientName": "Priya Sharma (ICU Bed 14)",
+      "bloodType": "O-",
+      "unitsNeeded": 3,
+      "unitsFulfilled": 1,
+      "hospitalName": "Metro Emergency Medical Center",
+      "city": "mumbai",
+      "lat": 19.0810,
+      "lng": 72.8790,
+      "urgency": "CRITICAL",
+      "phone": "+91 98200 11223",
+      "timeAgo": "12 mins ago",
+      "notes": "Severe trauma recovery, universal donor urgently required."
+    },
+    {
+      "id": "req-102",
+      "patientName": "Rahul Verma (Cardiac Surgery)",
+      "bloodType": "A-",
+      "unitsNeeded": 2,
+      "unitsFulfilled": 0,
+      "hospitalName": "Apex Trauma & Critical Care Center",
+      "city": "mumbai",
+      "lat": 19.1080,
+      "lng": 72.9020,
+      "urgency": "URGENT",
+      "phone": "+91 98190 44556",
+      "timeAgo": "45 mins ago",
+      "notes": "Open heart bypass surgery scheduled at 2:30 PM."
+    },
+    {
+      "id": "req-103",
+      "patientName": "Karan Mehta (Trauma ICU)",
+      "bloodType": "O-",
+      "unitsNeeded": 2,
+      "unitsFulfilled": 0,
+      "hospitalName": "Delhi AIIMS Emergency Wing",
+      "city": "delhi",
+      "lat": 28.5680,
+      "lng": 77.2120,
+      "urgency": "CRITICAL",
+      "phone": "+91 98111 55667",
+      "timeAgo": "8 mins ago",
+      "notes": "Immediate transfusion required post emergency procedure."
+    }
+  ],
+  "donors": [
+    {
+      "id": "dnr-201",
+      "name": "Aarav Sharma",
+      "bloodType": "O-",
+      "city": "mumbai",
+      "lat": 19.0850,
+      "lng": 72.8820,
+      "phone": "+91 98200 11223",
+      "distanceKm": 0.8,
+      "eligible": true,
+      "donationsCount": 6,
+      "livesSaved": 18
+    },
+    {
+      "id": "dnr-202",
+      "name": "Priya Patel",
+      "bloodType": "O-",
+      "city": "mumbai",
+      "lat": 19.0580,
+      "lng": 72.8340,
+      "phone": "+91 98190 44556",
+      "distanceKm": 1.5,
+      "eligible": true,
+      "donationsCount": 5,
+      "livesSaved": 15
+    },
+    {
+      "id": "dnr-203",
+      "name": "Dr. Ananya Deshmukh",
+      "bloodType": "A-",
+      "city": "mumbai",
+      "lat": 19.1020,
+      "lng": 72.8980,
+      "phone": "+91 98300 77889",
+      "distanceKm": 2.1,
+      "eligible": true,
+      "donationsCount": 12,
+      "livesSaved": 36
+    },
+    {
+      "id": "dnr-204",
+      "name": "Vikram Rao",
+      "bloodType": "B+",
+      "city": "mumbai",
+      "lat": 19.0620,
+      "lng": 72.8410,
+      "phone": "+91 98400 33445",
+      "distanceKm": 3.4,
+      "eligible": true,
+      "donationsCount": 3,
+      "livesSaved": 9
+    },
+    {
+      "id": "dnr-205",
+      "name": "Rohan Gupta",
+      "bloodType": "O-",
+      "city": "mumbai",
+      "lat": 19.0880,
+      "lng": 72.8850,
+      "phone": "+91 98765 11223",
+      "distanceKm": 1.1,
+      "eligible": true,
+      "donationsCount": 8,
+      "livesSaved": 24
+    },
+    {
+      "id": "dnr-206",
+      "name": "Siddharth Nair",
+      "bloodType": "O+",
+      "city": "delhi",
+      "lat": 28.5690,
+      "lng": 77.2140,
+      "phone": "+91 98111 22334",
+      "distanceKm": 0.5,
+      "eligible": true,
+      "donationsCount": 4,
+      "livesSaved": 12
+    },
+    {
+      "id": "dnr-207",
+      "name": "Kavya Reddy",
+      "bloodType": "AB+",
+      "city": "bangalore",
+      "lat": 12.9610,
+      "lng": 77.6460,
+      "phone": "+91 98450 99887",
+      "distanceKm": 0.9,
+      "eligible": true,
+      "donationsCount": 9,
+      "livesSaved": 27
+    }
+  ]
+}

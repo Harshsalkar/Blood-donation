@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifePulse | Emergency Blood Donor Network & Logistics</title>
+  <meta name="description" content="Real-time emergency blood donation matching system, donor radar, hospital stock tracking, and AI triage assistance.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS for OpenStreetMap (100% Free - No Google API Key Needed) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-logo">
+        <div class="pulse-icon-wrapper">
+          <i data-lucide="heart-pulse" class="brand-icon"></i>
+          <span class="pulse-ring"></span>
+        </div>
+        <div class="brand-text">
+          <h1>LifePulse <span class="badge-live"><span class="live-dot"></span> LIVE NETWORK</span></h1>
+          <p>Every Second Counts. Every Drop Matters.</p>
+        </div>
+      </div>
+
+      <!-- Quick Role & Theme Switchers -->
+      <div class="header-controls-group">
+        <div class="role-switcher">
+          <span class="role-label">Active View:</span>
+          <div class="role-pills">
+            <button class="role-pill active" data-role="patient">
+              <i data-lucide="alert-triangle"></i> Patient
+            </button>
+            <button class="role-pill" data-role="donor">
+              <i data-lucide="user-check"></i> Donor
+            </button>
+            <button class="role-pill" data-role="hospital">
+              <i data-lucide="building-2"></i> Hospital
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-switcher">
+          <span class="theme-label">UI Theme:</span>
+          <div class="theme-pills">
+            <button class="theme-pill active" data-theme="dark" title="Midnight Crimson Theme">
+              <i data-lucide="moon"></i> Midnight
+            </button>
+            <button class="theme-pill" data-theme="light" title="Clinical Light Theme">
+              <i data-lucide="sun"></i> Light
+            </button>
+            <button class="theme-pill" data-theme="slate" title="Executive Slate Theme">
+              <i data-lucide="layers"></i> Slate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button class="btn btn-emerald pulse-btn-green" id="btn-open-donor-reg">
+          <i data-lucide="user-plus"></i> Become a Donor
+        </button>
+        <button class="btn btn-sos pulse-btn" id="btn-open-sos">
+          <i data-lucide="radio"></i> Broadcast SOS Alert
+        </button>
+      </div>
+    </div>
+
+    <!-- Hackathon Demo Simulation Control Bar -->
+    <div class="demo-banner">
+      <div class="demo-content">
+        <span class="demo-title"><i data-lucide="zap"></i> <strong>Judge Demo Bar:</strong></span>
+        <button class="btn-demo" id="demo-sim-sos">
+          <i data-lucide="play-circle"></i> ⚡ 1-Click Urgent O- SOS Flow
+        </button>
+        <button class="btn-demo" id="demo-sim-hospital">
+          <i data-lucide="alert-circle"></i> ⚡ Depleted Stock Alert
+        </button>
+        <button class="btn-demo" id="demo-reset">
+          <i data-lucide="rotate-ccw"></i> ⚡ Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="app-nav">
+    <div class="nav-container">
+      <button class="nav-tab active" data-tab="radar">
+        <i data-lucide="map-pin"></i> Live Geolocation Radar
+      </button>
+      <button class="nav-tab" data-tab="requests">
+        <i data-lucide="siren"></i> Active SOS Requests
+        <span class="count-badge" id="sos-count">2</span>
+      </button>
+      <button class="nav-tab" data-tab="inventory">
+        <i data-lucide="database"></i> Hospital Blood Stock
+      </button>
+      <button class="nav-tab" data-tab="donor">
+        <i data-lucide="heart"></i> Donor Pass & 56-Day Safety
+      </button>
+      <button class="nav-tab" data-tab="compatibility">
+        <i data-lucide="git-merge"></i> Compatibility Engine
+      </button>
+      <button class="nav-tab" data-tab="ai">
+        <i data-lucide="bot"></i> LifePulse AI Assistant
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Application Content Area -->
+  <main class="main-content">
+
+    <!-- ====================================================================
+         TAB 1: LIVE RADAR & INTERACTIVE MAP
+         ==================================================================== -->
+    <div class="tab-pane active" id="tab-radar">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="urgency-tag urgency-critical" style="margin-bottom:0.4rem; display:inline-block;">⚡ REAL-TIME EMERGENCY DISPATCH</span>
+          <h2>LifePulse Emergency Blood & Geolocation Network</h2>
+          <p>Connecting regional hospitals, trauma ICU units, and verified donors in real time.</p>
+        </div>
+        <img src="images/hero.png" alt="LifePulse Emergency Network" class="hero-img">
+      </div>
+
+      <div class="radar-layout">
+        <!-- Sidebar Controls -->
+        <div class="radar-sidebar">
+          <div class="card sidebar-card">
+            <h3><i data-lucide="sliders"></i> Proximity Controls</h3>
+            
+            <div class="form-group" style="margin-top:0.8rem;">
+              <label>Select Target Region:</label>
+              <select id="city-selector" class="form-control">
+                <option value="mumbai">Mumbai Metro Zone</option>
+                <option value="delhi">Delhi NCR Zone</option>
+                <option value="bangalore">Bengaluru Tech Hub</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Location Action:</label>
+              <button class="btn btn-secondary btn-full" id="btn-use-my-location" style="margin-top:0.2rem;">
+                <i data-lucide="navigation"></i> 📍 Use My Location
+              </button>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="margin:0;">Geographic Radar Radius:</label>
+                <span id="radius-val" style="font-weight:bold; color:var(--accent-cyan);">10 km</span>
+              </div>
+              <input type="range" id="radius-slider" min="1" max="50" value="10" class="range-slider" style="margin-top:0.4rem;">
+              <div class="radius-presets">
+                <button class="preset-btn" data-r="1">1 km</button>
+                <button class="preset-btn" data-r="5">5 km</button>
+                <button class="preset-btn active" data-r="10">10 km</button>
+                <button class="preset-btn" data-r="25">25 km</button>
+                <button class="preset-btn" data-r="50">50 km</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Filter Blood Group:</label>
+              <div class="blood-filter-grid" id="blood-filter-chips">
+                <button class="chip active" data-type="ALL">ALL</button>
+                <button class="chip" data-type="O-">O-</button>
+                <button class="chip" data-type="O+">O+</button>
+                <button class="chip" data-type="A-">A-</button>
+                <button class="chip" data-type="A+">A+</button>
+                <button class="chip" data-type="B-">B-</button>
+                <button class="chip" data-type="B+">B+</button>
+                <button class="chip" data-type="AB-">AB-</button>
+                <button class="chip" data-type="AB+">AB+</button>
+              </div>
+            </div>
+
+            <div class="legend-box">
+              <h4>Map Marker Legend</h4>
+              <div class="legend-item"><span class="dot red-pulse"></span> 🔴 <strong>Emergency Blood SOS</strong> (Red/Orange/Yellow)</div>
+              <div class="legend-item"><span class="dot green"></span> 🟢 <strong>Verified Donor</strong> (Privacy Shielded)</div>
+              <div class="legend-item"><span class="dot blue"></span> 🔵 <strong>Hospital / Blood Bank</strong></div>
+              <div class="legend-item"><span class="dot user-dot"></span> 🔵 <strong>Your Location</strong></div>
+            </div>
+
+            <div class="stats-summary">
+              <div class="mini-stat">
+                <span class="stat-number" id="radar-active-requests">2</span>
+                <span class="stat-lbl">Active SOS</span>
+              </div>
+              <div class="mini-stat">
+                <span class="stat-number" id="radar-available-donors" style="color:var(--accent-emerald);">4</span>
+                <span class="stat-lbl">Verified Donors</span>
+              </div>
+              <div class="mini-stat">
+                <span class="stat-number" id="radar-hospitals">3</span>
+                <span class="stat-lbl">Hospitals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOS Donor Match Box -->
+          <div class="card sidebar-card" id="match-summary-card">
+            <h3><i data-lucide="heart-handshake"></i> Emergency SOS Match</h3>
+            <div id="match-summary-content">
+              <p class="text-sm">Calculating nearby compatible donors...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaflet Map Container -->
+        <div class="radar-map-wrapper">
+          <div id="map-container"></div>
+          <div class="map-overlay-banner">
+            <i data-lucide="shield-check"></i> Live OpenStreetMap Radar Active | 4s Non-flickering Background Refresh
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Active SOS Feed on Home Page -->
+      <div class="home-sos-section" style="margin-top: 1.5rem;">
+        <div class="section-header">
+          <div>
+            <h3><i data-lucide="siren" style="color:var(--primary-red);"></i> Live Active SOS Emergency Alerts (Direct SQLite Feed)</h3>
+            <p>Active requirements from nearby hospitals. Click <strong>"I Can Donate Now"</strong> to respond instantly.</p>
+          </div>
+          <button class="btn btn-sos pulse-btn" id="btn-open-sos-home">
+            <i data-lucide="radio"></i> Broadcast Live Emergency Alert
+          </button>
+        </div>
+        <div class="requests-grid" id="home-sos-feed">
+          <!-- Dynamic Home Page SOS Cards loaded via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 2: ACTIVE SOS REQUESTS
+         ==================================================================== -->
+    <div class="tab-pane" id="tab-requests">
+      <div class="section-header">
+        <div>
+          <h2>Active Emergency Blood Requests (I Can Donate Interface)</h2>
+          <p>Real-time emergency requirements broadcasted by hospitals & urgent care units.</p>
+        </div>
+        <button class="btn btn-sos pulse-btn" id="btn-open-sos-2">
+          <i data-lucide="plus-circle"></i> Broadcast New Emergency SOS
+        </button>
+      </div>
+
+      <div class="requests-grid" id="requests-container">
+        <!-- Dynamic SOS cards loaded via JS -->
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 3: HOSPITAL BLOOD STOCK
+         ==================================================================== -->
+    <div class="tab-pane" id="tab-inventory">
+      <div class="banner-card">
+        <img src="images/hospital.png" alt="Hospital Reserves" class="banner-img">
+        <div class="banner-overlay">
+          <h3>🏥 Regional Hospital & Blood Bank Reserves</h3>
+          <p>Live inventory tracking synced with hospital database systems.</p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>Hospital Blood Reserves & Emergency Supply</h2>
+          <p>Real-time inventory levels for all blood groups across connected facilities.</p>
+        </div>
+        <button class="btn btn-secondary" id="btn-refresh-stock">
+          <i data-lucide="refresh-cw"></i> Synchronize SQLite State
+        </button>
+      </div>
+
+      <div class="hospitals-grid" id="hospitals-container">
+        <!-- Dynamic hospital inventory cards loaded via JS -->
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 4: DONOR DASHBOARD & 56-DAY SAFETY SCREENER
+         ==================================================================== -->
+    <div class="tab-pane" id="tab-donor">
+      <div class="banner-card">
+        <img src="images/donor.png" alt="Volunteer Donor Pass" class="banner-img">
+        <div class="banner-overlay">
+          <h3>🩸 Volunteer Donor Passport & 56-Day Recovery Tracker</h3>
+          <p>Safety countdown timer, medical eligibility status, and digital donor pass.</p>
+        </div>
+      </div>
+
+      <div class="donor-layout">
+        <!-- Left Column: Donor Profile & Timer -->
+        <div>
+          <div class="card donor-pass-card">
+            <div class="pass-header">
+              <span class="pass-logo"><i data-lucide="shield"></i> LIFEPULSE DONOR</span>
+              <span class="pass-type">VERIFIED PROFILE</span>
+            </div>
+            
+            <div class="pass-body">
+              <div class="avatar-box"><i data-lucide="user"></i></div>
+              <div>
+                <h2 style="font-size:1.3rem; margin:0;" id="dcard-name">Aarav Sharma</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin:2px 0;">ID: LP-000123 | Mumbai Metro</p>
+                <div style="display:flex; gap:0.5rem; margin-top:0.3rem;">
+                  <span class="badge-status green">✓ Registered</span>
+                  <span class="badge-status green">✓ Verified</span>
+                  <span class="badge-status green">🟢 Available</span>
+                </div>
+              </div>
+              <div class="blood-badge-large" style="margin-left:auto;" id="dcard-blood">O-</div>
+            </div>
+
+            <div class="pass-footer">
+              <div class="pass-metric"><span class="val text-green">6</span><span class="lbl">Donations</span></div>
+              <div class="pass-metric"><span class="val text-green">18</span><span class="lbl">Lives Saved</span></div>
+              <div class="pass-metric"><span class="val" id="dcard-last-date">01 Apr 2026</span><span class="lbl">Last Donation</span></div>
+            </div>
+          </div>
+
+          <!-- 56-Day Safety Countdown -->
+          <div class="card" style="margin-top:1.5rem;">
+            <h3><i data-lucide="clock"></i> 56-Day Donation Safety Timer</h3>
+            <p class="text-sm" style="color:var(--text-muted); margin-bottom:1rem;">
+              Medical protocol enforces an 8-week (56-day) recovery period between whole blood donations.
+            </p>
+
+            <div class="countdown-display">
+              <div class="count-box">
+                <span class="count-num" id="cd-days">42</span>
+                <span class="count-unit">DAYS REMAINING</span>
+              </div>
+              <div class="count-box">
+                <span class="count-num" id="cd-date" style="font-size:1rem; color:var(--text-main);">27 May 2026</span>
+                <span class="count-unit">NEXT ELIGIBLE DATE</span>
+              </div>
+            </div>
+
+            <div class="progress-bar-wrap">
+              <div class="fill-bar-green" id="timer-progress-fill" style="width: 25%;"></div>
+            </div>
+
+            <div class="disclaimer-alert">
+              <i data-lucide="info"></i>
+              <div>
+                <strong>Medical Eligibility Disclaimer:</strong>
+                <p class="disclaimer-text">Donation eligibility depends on current medical screening and local blood-bank guidelines.</p>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-full" id="btn-demo-verify-donor" style="margin-top:1rem;">
+              <i data-lucide="check-circle-2"></i> Demo Verification Trigger
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Medical Screener Quiz -->
+        <div>
+          <div class="card">
+            <h3><i data-lucide="clipboard-check"></i> Health Eligibility Screener</h3>
+            <p class="text-sm" style="color:var(--text-muted); margin-bottom:1.5rem;">
+              Evaluate basic health parameters prior to donation.
+            </p>
+
+            <form id="screener-form">
+              <div class="quiz-question">
+                <label>1. Are you currently feeling healthy and well?</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="q1" value="no" checked> Yes, I feel well</label>
+                  <label><input type="radio" name="q1" value="yes"> No, I feel unwell</label>
+                </div>
+              </div>
+
+              <div class="quiz-question">
+                <label>2. Have you taken antibiotics or had a fever in the last 14 days?</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="q2" value="no" checked> No</label>
+                  <label><input type="radio" name="q2" value="yes"> Yes</label>
+                </div>
+              </div>
+
+              <div class="quiz-question">
+                <label>3. Have you received a tattoo or piercing in the last 6 months?</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="q3" value="no" checked> No</label>
+                  <label><input type="radio" name="q3" value="yes"> Yes</label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-emerald btn-full">
+                Evaluate Eligibility Status
+              </button>
+            </form>
+
+            <div id="screener-result" class="screener-result-box hidden"></div>
+          </div>
+
+          <!-- Activity Audit Log Stream -->
+          <div class="card" style="margin-top:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;"><i data-lucide="activity"></i> Audit Activity Logs (SQLite)</h3>
+              <button class="btn btn-sm btn-secondary" id="btn-refresh-logs"><i data-lucide="refresh-cw"></i></button>
+            </div>
+            <div class="activity-feed" id="activity-feed-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 5: BLOOD COMPATIBILITY MATRIX
+         ==================================================================== -->
+    <div class="tab-pane" id="tab-compatibility">
+      <div class="matrix-layout">
+        <div class="card">
+          <h2>Universal Blood Matching Engine</h2>
+          <p class="text-sm" style="color:var(--text-muted); margin-bottom:1.5rem;">
+            Interactive donor/recipient relationship engine based on Rh-factor antigens.
+          </p>
+
+          <label>Select Blood Group to Analyze:</label>
+          <div class="blood-type-grid" id="matrix-type-buttons">
+            <button class="blood-btn active" data-blood="O-">O- <span class="sub">UNIVERSAL DONOR</span></button>
+            <button class="blood-btn" data-blood="O+">O+ <span class="sub">MOST COMMON</span></button>
+            <button class="blood-btn" data-blood="A-">A- <span class="sub">RARE DONOR</span></button>
+            <button class="blood-btn" data-blood="A+">A+ <span class="sub">COMMON</span></button>
+            <button class="blood-btn" data-blood="B-">B- <span class="sub">RARE DONOR</span></button>
+            <button class="blood-btn" data-blood="B+">B+ <span class="sub">COMMON</span></button>
+            <button class="blood-btn" data-blood="AB-">AB- <span class="sub">RARE RECIPIENT</span></button>
+            <button class="blood-btn" data-blood="AB+">AB+ <span class="sub">UNIVERSAL RECIPIENT</span></button>
+          </div>
+        </div>
+
+        <div class="matrix-results-grid">
+          <div class="card">
+            <div class="compat-header">
+              <i data-lucide="arrow-up-right" class="icon-give"></i>
+              <div>
+                <h3 style="margin:0;">Can Donate Red Blood Cells To:</h3>
+                <p class="text-sm" style="color:var(--text-muted);">Compatible recipient blood groups</p>
+              </div>
+            </div>
+            <div class="blood-tags-container" id="can-give-tags"></div>
+          </div>
+
+          <div class="card">
+            <div class="compat-header">
+              <i data-lucide="arrow-down-left" class="icon-receive"></i>
+              <div>
+                <h3 style="margin:0;">Can Safely Receive Blood From:</h3>
+                <p class="text-sm" style="color:var(--text-muted);">Compatible donor blood groups</p>
+              </div>
+            </div>
+            <div class="blood-tags-container" id="can-receive-tags"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Universal Compatibility Grid</h3>
+          <div class="table-responsive">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Recipient \ Donor</th>
+                  <th>O-</th><th>O+</th><th>A-</th><th>A+</th>
+                  <th>B-</th><th>B+</th><th>AB-</th><th>AB+</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 6: AI KNOWLEDGE ASSISTANT
+         ==================================================================== -->
+    <div class="tab-pane" id="tab-ai">
+      <div class="ai-bot-layout">
+        <div class="card chat-card">
+          <div class="chat-header">
+            <div class="bot-avatar"><i data-lucide="bot"></i></div>
+            <div>
+              <h3 style="margin:0;">LifePulse Medical AI Assistant</h3>
+              <span class="status-online"><span class="live-dot"></span> Online & Operational</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="message bot-msg">
+              <div class="msg-content">
+                Hello! I am LifePulse AI. Ask me anything regarding blood group compatibility, donation eligibility requirements, or emergency trauma protocols.
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <button class="prompt-chip" data-prompt="Why is O- considered universal?"><i data-lucide="help-circle"></i> Why is O- universal?</button>
+            <button class="prompt-chip" data-prompt="Am I eligible to donate?"><i data-lucide="user-check"></i> Eligibility Rules</button>
+            <button class="prompt-chip" data-prompt="How to prepare before donation?"><i data-lucide="coffee"></i> Donation Prep</button>
+          </div>
+
+          <form id="chat-form" class="chat-input-form">
+            <input type="text" id="chat-input" class="form-control" placeholder="Ask LifePulse AI a question..." required>
+            <button type="submit" class="btn btn-primary"><i data-lucide="send"></i> Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ====================================================================
+       MODAL 1: MULTI-STEP DONOR REGISTRATION WIZARD ("Become a Donor")
+       ==================================================================== -->
+  <div id="modal-donor-reg" class="modal-backdrop hidden">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h3><i data-lucide="user-plus" class="icon-emerald"></i> Volunteer Donor Registration</h3>
+        <button class="modal-close" id="close-donor-modal">&times;</button>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <span class="step-dot active">1. Identity</span>
+        <span class="step-dot">2. Blood Type</span>
+        <span class="step-dot">3. Location</span>
+        <span class="step-dot">4. Health</span>
+        <span class="step-dot">5. Done</span>
+      </div>
+
+      <form id="donor-reg-form">
+        <!-- Step 1: Personal Details -->
+        <div class="wizard-step active" data-step="1">
+          <h4 style="margin-bottom:1rem;">Step 1: Personal Identity</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="reg-first-name" class="form-control" required placeholder="e.g. Vikram">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="reg-last-name" class="form-control" placeholder="e.g. Malhotra">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" id="reg-dob" class="form-control" required value="1998-05-10">
+            </div>
+            <div class="form-group">
+              <label>Gender *</label>
+              <select id="reg-gender" class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="reg-phone" class="form-control" required placeholder="+91 99887 76655">
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="reg-email" class="form-control" required placeholder="vikram@example.com">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Blood Type -->
+        <div class="wizard-step" data-step="2">
+          <h4 style="margin-bottom:1rem;">Step 2: Blood Group & History</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Blood Group *</label>
+              <select id="reg-blood-group" class="form-control">
+                <option value="O-">O- (Universal Donor)</option>
+                <option value="O+">O+</option>
+                <option value="A-">A-</option>
+                <option value="A+">A+</option>
+                <option value="B-">B-</option>
+                <option value="B+">B+</option>
+                <option value="AB-">AB-</option>
+                <option value="AB+">AB+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Availability *</label>
+              <select id="reg-availability" class="form-control">
+                <option value="available">Available Now</option>
+                <option value="available_this_week">Available This Week</option>
+                <option value="unavailable">Currently Unavailable</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Previous Donations</label>
+              <input type="number" id="reg-total-donations" class="form-control" value="3" min="0">
+            </div>
+            <div class="form-group">
+              <label>Last Donation Date</label>
+              <input type="date" id="reg-last-date" class="form-control" value="2026-04-01">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Location -->
+        <div class="wizard-step" data-step="3">
+          <h4 style="margin-bottom:1rem;">Step 3: Geographic Location</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="reg-city" class="form-control" required value="Mumbai">
+            </div>
+            <div class="form-group">
+              <label>State</label>
+              <input type="text" id="reg-state" class="form-control" value="Maharashtra">
+            </div>
+            <div class="form-group">
+              <label>Pincode</label>
+              <input type="text" id="reg-pincode" class="form-control" value="400001">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Latitude Coordinates</label>
+              <input type="text" id="reg-lat" class="form-control" value="19.0760">
+            </div>
+            <div class="form-group">
+              <label>Longitude Coordinates</label>
+              <input type="text" id="reg-lng" class="form-control" value="72.8777">
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-full" id="btn-detect-reg-location" style="margin-top:0.4rem;">
+            <i data-lucide="navigation"></i> 📍 Detect My Location (Geolocation API)
+          </button>
+        </div>
+
+        <!-- Step 4: Health Screening -->
+        <div class="wizard-step" data-step="4">
+          <h4 style="margin-bottom:1rem;">Step 4: Preliminary Health Screening</h4>
+          <div class="form-group">
+            <label>Body Weight (kg) *</label>
+            <input type="number" id="reg-weight" class="form-control" value="68" min="45">
+          </div>
+          <div class="disclaimer-alert">
+            <i data-lucide="alert-triangle"></i>
+            <div>
+              Registration does NOT guarantee medical eligibility. Final confirmation is conducted by qualified blood bank personnel.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Confirmation -->
+        <div class="wizard-step" data-step="5">
+          <div class="success-card">
+            <div class="success-icon"><i data-lucide="check-circle-2"></i></div>
+            <h3>🎉 Registration Complete!</h3>
+            <p>Welcome to the LifePulse Emergency Donor Network.</p>
+            <div class="donor-id-box">
+              <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">YOUR ASSIGNED DONOR ID:</p>
+              <h3 id="reg-assigned-id">LP-000123</h3>
+              <p style="font-size:0.8rem; margin:0;" id="reg-assigned-status" class="text-green">Verified & Ready</p>
+            </div>
+            <p class="text-sm" style="color:var(--text-muted);">Your profile is active for regional emergency blood matching.</p>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Controls -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-wizard-prev" style="display:none;">Previous</button>
+          <button type="button" class="btn btn-emerald" id="btn-wizard-next">Next Step</button>
+          <button type="submit" class="btn btn-emerald" id="btn-wizard-submit" style="display:none;">Submit Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: EMERGENCY SOS BROADCAST
+       ==================================================================== -->
+  <div id="modal-sos" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="radio" class="icon-danger"></i> Broadcast Emergency SOS Alert</h3>
+        <button class="modal-close" id="close-sos-modal">&times;</button>
+      </div>
+
+      <form id="sos-form">
+        <div class="form-group">
+          <label>Patient Name / Ward ID *</label>
+          <input type="text" id="patient-name" class="form-control" required placeholder="e.g. Karan Patel (Trauma Bay 1)">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Required Blood Group *</label>
+            <select id="required-blood" class="form-control">
+              <option value="O-">O- (Universal)</option>
+              <option value="O+">O+</option>
+              <option value="A-">A-</option>
+              <option value="A+">A+</option>
+              <option value="B-">B-</option>
+              <option value="B+">B+</option>
+              <option value="AB-">AB-</option>
+              <option value="AB+">AB+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Units Required *</label>
+            <input type="number" id="units-needed" class="form-control" value="2" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Target Hospital Name *</label>
+            <input type="text" id="target-hospital" class="form-control" required value="Metro Emergency Medical Center">
+          </div>
+          <div class="form-group">
+            <label>Urgency Rating *</label>
+            <select id="urgency-level" class="form-control">
+              <option value="CRITICAL">🚨 CRITICAL (Immediate Transfusion)</option>
+              <option value="URGENT">⚠️ URGENT (Within 2 Hours)</option>
+              <option value="MODERATE">🟡 MODERATE (Same Day)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contact Phone Number *</label>
+          <input type="tel" id="contact-phone" class="form-control" required value="+91 98200 99887">
+        </div>
+
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="additional-notes" class="form-control" rows="2" placeholder="e.g. Surgery scheduled at 3 PM, urgent requirement..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-sos">Cancel</button>
+          <button type="submit" class="btn btn-sos btn-full pulse-btn">
+            <i data-lucide="radio"></i> Broadcast Live Emergency Alert
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Simulated SMS Toast Alert -->
+  <div id="sms-toast" class="sms-toast hidden">
+    <div class="toast-header">
+      <i data-lucide="smartphone"></i>
+      <span>EMERGENCY BROADCAST MATCH</span>
+      <button class="toast-close" id="close-toast">&times;</button>
+    </div>
+    <div class="toast-body">
+      <p id="toast-message">🚨 CRITICAL MATCH: 2 units of O- blood urgently needed at Metro Hospital. You are matched as a nearby donor!</p>
+      <button class="btn btn-sm btn-primary" id="toast-action">I Can Donate Now!</button>
+    </div>
+  </div>
+
+  <!-- Leaflet JS (Free OpenStreetMap library) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Unified Full-Stack Application Script -->
+  <script src="app-bundle.js"></script>
+</body>
+</html>

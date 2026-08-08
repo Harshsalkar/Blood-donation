@@ -1,0 +1,5 @@
+id,timestamp,action,details,event_type,actor,message
+1,2026-08-08 11:30:45,SOS_BROADCAST,New request req-1786168845776 created for 2 units of O- at Metro Center,EVENT,SYSTEM,
+2,,,,DONOR_UPDATED,DONOR_SYSTEM,Donor #7 (Aarav) updated profile.
+3,,,,DONOR_REGISTERED,DONOR_SYSTEM,Donor Neha (B+) registered in Mumbai.
+4,,,,SOS_CREATED,PATIENT_SYSTEM,Emergency SOS created for 2 units of O- at Metro Emergency Medical Center.

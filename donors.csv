@@ -1,0 +1,12 @@
+id,first_name,last_name,date_of_birth,gender,phone,email,blood_group,city,state,pincode,latitude,longitude,weight,previous_donor,last_donation_date,total_donations,availability,eligibility_status,verified,created_at,updated_at
+1,Alex,Morgan,1996-04-12,Male,+91 98765 43210,alex.m@example.com,O-,Mumbai,Maharashtra,400051,19.079,72.872,68.0,1,2026-04-01,8,available,eligible,1,2026-08-08 06:23:27,2026-08-08 06:23:27
+2,Rohan,Gupta,1998-09-20,Male,+91 98765 11223,rohan.g@example.com,O-,Mumbai,Maharashtra,400052,19.088,72.885,72.0,1,2026-03-15,5,available,eligible,1,2026-08-08 06:23:27,2026-08-08 06:23:27
+3,Ananya,Deshmukh,1994-01-15,Female,+91 98211 99887,ananya.d@example.com,A-,Mumbai,Maharashtra,400076,19.102,72.898,58.0,1,2026-02-10,12,available,eligible,1,2026-08-08 06:23:27,2026-08-08 06:23:27
+4,Vikram,Rao,1992-11-05,Male,+91 98333 44556,vikram.r@example.com,B+,Mumbai,Maharashtra,400050,19.062,72.841,75.0,1,2026-01-05,3,available,eligible,1,2026-08-08 06:23:27,2026-08-08 06:23:27
+5,Test,User,1995-04-12,Male,+91 9988776655,testuser@example.com,O-,Mumbai,Maharashtra,400001,19.076,72.877,70.0,1,2026-04-01,3,available,pending,1,2026-08-08 06:28:25,2026-08-08 06:28:25
+6,Vikram,Malhotra,,Other,+91 99000 11122,vikram@example.com,O-,Mumbai,,,19.076,72.8777,60.0,0,,0,available,pending,1,2026-08-08 06:42:12,2026-08-08 06:42:12
+7,Aarav,,1998-05-10,Other,+91 98200 11223,aarav@example.com,O-,Mumbai,Maharashtra,400001,19.076,72.8777,65.0,0,2026-04-01,0,available,pending,1,2026-08-08 06:53:42,2026-08-08 06:53:42
+8,NewDonor,,1998-05-10,Other,+91 99999 88888,newdonor@example.com,A+,Mumbai,Maharashtra,400001,19.076,72.8777,65.0,0,2026-04-01,1,available,eligible,1,2026-08-08 06:54:37,2026-08-08 06:54:37
+9,TestDonor,,1998-05-10,Other,+91 99999 00000,testdonor@example.com,O-,Mumbai,Maharashtra,400001,19.076,72.8777,65.0,0,2026-04-01,1,available,eligible,1,2026-08-08 06:55:27,2026-08-08 06:55:27
+10,TestDonor2,,1998-05-10,Other,+91 99999 11111,testdonor2@example.com,O-,Mumbai,Maharashtra,400001,19.076,72.8777,65.0,0,2026-04-01,1,available,eligible,1,2026-08-08 06:55:33,2026-08-08 06:55:33
+11,Neha,Kapoor,1997-09-14,Other,+91 99112 23344,neha.kapoor@example.com,B+,Mumbai,Maharashtra,400001,19.076,72.8777,62.0,0,2026-04-01,1,available,eligible,1,2026-08-08 06:59:46,2026-08-08 06:59:46

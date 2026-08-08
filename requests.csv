@@ -1,0 +1,8 @@
+id,patient_name,blood_type,units_needed,units_fulfilled,hospital_name,city,lat,lng,urgency,phone,time_ago,notes,status
+req-101,Priya Sharma (ICU Bed 14),O-,3,1,Metro Emergency Medical Center,mumbai,19.081,72.879,CRITICAL,+91 98200 11223,12 mins ago,"Severe trauma recovery, universal donor urgently required.",ACTIVE
+req-102,Rahul Verma (Cardiac Surgery),A-,2,0,Apex Trauma & Critical Care Center,mumbai,19.108,72.902,URGENT,+91 98190 44556,45 mins ago,Open heart bypass surgery scheduled at 2:30 PM.,ACTIVE
+req-1786168845776,Test Patient (Bed 9),O-,2,0,Metro Center,mumbai,19.0825,72.88,CRITICAL,+91 98200 00000,Just now,Urgent blood transfusion required.,ACTIVE
+,Karan Patel,O-,2,0,Metro Emergency Medical Center,mumbai,19.0825,72.88,CRITICAL,+91 98200 99887,,Trauma bay 1 emergency.,
+1,Priya Sharma (ICU Bed 14),O-,3,1,Metro Emergency Medical Center,mumbai,19.081,72.879,CRITICAL,+91 98200 11223,,"Severe trauma recovery, universal donor urgently required.",
+2,Rahul Verma (Cardiac Surgery),A-,2,0,Apex Trauma & Critical Care Center,mumbai,19.108,72.902,URGENT,+91 98190 44556,,Open heart bypass surgery scheduled at 2:30 PM.,
+3,Karan Mehta (Trauma ICU),O-,2,0,Delhi AIIMS Emergency Wing,delhi,28.568,77.212,CRITICAL,+91 98111 55667,,Immediate transfusion required post emergency procedure.,

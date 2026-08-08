@@ -1,0 +1,6 @@
+id,name,city,lat,lng,address,phone,stock_json
+hosp-1,Metro Emergency Medical Center,mumbai,19.0825,72.88,"Bandra-Kurla Complex, Mumbai",+91 22 5551 9000,"{""O-"": 2, ""O+"": 18, ""A-"": 4, ""A+"": 22, ""B-"": 1, ""B+"": 15, ""AB-"": 3, ""AB+"": 9}"
+hosp-2,St. Jude Blood Bank & Research Institute,mumbai,19.055,72.832,"Hill Road, Bandra West, Mumbai",+91 22 5552 4100,"{""O-"": 8, ""O+"": 25, ""A-"": 6, ""A+"": 30, ""B-"": 5, ""B+"": 28, ""AB-"": 4, ""AB+"": 12}"
+hosp-3,Apex Trauma & Critical Care Center,mumbai,19.11,72.905,"Powai Central, Mumbai",+91 22 5558 7722,"{""O-"": 1, ""O+"": 9, ""A-"": 2, ""A+"": 14, ""B-"": 0, ""B+"": 8, ""AB-"": 1, ""AB+"": 4}"
+hosp-4,Delhi AIIMS Emergency Wing,delhi,28.5672,77.21,"Ansari Nagar, New Delhi",+91 11 2658 8500,"{""O-"": 3, ""O+"": 40, ""A-"": 5, ""A+"": 35, ""B-"": 2, ""B+"": 45, ""AB-"": 2, ""AB+"": 18}"
+hosp-5,Bengaluru Manipal Hospital Blood Bank,bangalore,12.9592,77.6444,"HAL Old Airport Rd, Bengaluru",+91 80 2502 4444,"{""O-"": 4, ""O+"": 28, ""A-"": 3, ""A+"": 19, ""B-"": 2, ""B+"": 22, ""AB-"": 1, ""AB+"": 10}"

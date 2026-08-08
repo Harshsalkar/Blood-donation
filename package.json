@@ -1,0 +1,24 @@
+{
+  "name": "lifepulse-fullstack",
+  "version": "2.0.1",
+  "description": "LifePulse Real-Time Emergency Blood Coordination & Logistics Platform",
+  "main": "app.py",
+  "scripts": {
+    "start": "python3 app.py",
+    "dev": "python3 app.py",
+    "python-server": "python3 server.py",
+    "flask": "python3 app.py",
+    "init-db": "python3 init_db.py",
+    "install-deps": "pip install -r requirements.txt --break-system-packages"
+  },
+  "keywords": [
+    "blood-donation",
+    "emergency-logistics",
+    "hackathon",
+    "fullstack",
+    "leaflet",
+    "sqlite"
+  ],
+  "author": "LifePulse Team",
+  "license": "MIT"
+}
